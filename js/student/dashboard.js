@@ -33,6 +33,10 @@ function renderWelcome(student) {
       <div class="welcome-card__meta-value">${utils.escapeHtml(student.registrationNumber)}</div>
     </div>
     <div>
+      <div class="welcome-card__meta-label">School</div>
+      <div class="welcome-card__meta-value">${utils.escapeHtml(student.school?.name || "—")}</div>
+    </div>
+    <div>
       <div class="welcome-card__meta-label">Phone</div>
       <div class="welcome-card__meta-value">${utils.escapeHtml(student.phoneNumber || "—")}</div>
     </div>

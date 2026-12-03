@@ -6,6 +6,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   loadCourses();
+  loadSchools();
   wirePasswordToggles();
   utils.$("#register-form").addEventListener("submit", handleSubmit);
 });
@@ -28,6 +29,26 @@ async function loadCourses() {
         .join("");
   } catch (err) {
     select.innerHTML = `<option value="" disabled selected>Couldn't load courses</option>`;
+    notify.error(utils.safeErrorMessage(err));
+  }
+}
+
+async function loadSchools() {
+  const select = utils.$("#schoolId");
+  try {
+    const res = await api.get("/schools");
+    const schools = res?.data || res?.schools || [];
+    if (!schools.length) {
+      select.innerHTML = `<option value="" disabled selected>No schools available yet</option>`;
+      return;
+    }
+    select.innerHTML =
+      `<option value="" disabled selected>Select your school</option>` +
+      schools
+        .map((school) => `<option value="${utils.escapeHtml(school.id)}">${utils.escapeHtml(school.name)}</option>`)
+        .join("");
+  } catch (err) {
+    select.innerHTML = `<option value="" disabled selected>Couldn't load schools</option>`;
     notify.error(utils.safeErrorMessage(err));
   }
 }
@@ -57,6 +78,7 @@ function validate(data) {
     fullName: !utils.isEmpty(data.fullName),
     phoneNumber: utils.isValidPhone(data.phoneNumber),
     courseId: !utils.isEmpty(data.courseId),
+    schoolId: !utils.isEmpty(data.schoolId),
     password: utils.isStrongPassword(data.password),
     confirmPassword: data.confirmPassword === data.password && !utils.isEmpty(data.confirmPassword),
   };
@@ -82,6 +104,7 @@ async function handleSubmit(e) {
       fullName: data.fullName.trim(),
       phoneNumber: data.phoneNumber.trim(),
       courseId: data.courseId,
+      schoolId: data.schoolId,
       password: data.password,
     });
 

@@ -25,6 +25,7 @@ function applyFilter() {
     ? allTranscripts.filter((item) => [
         item.student?.fullName,
         item.student?.registrationNumber,
+        item.student?.school?.name,
         item.exam?.title,
         item.exam?.course?.name,
       ].join(" ").toLowerCase().includes(query))
@@ -42,7 +43,7 @@ function renderTranscripts(transcripts) {
   region.innerHTML = `
     <div class="table-wrap">
       <table class="data-table">
-        <thead><tr><th>Student</th><th>Reg. No.</th><th>Course</th><th>Exam</th><th>Grade</th><th>Status</th><th>Actions</th></tr></thead>
+        <thead><tr><th>Student</th><th>Reg. No.</th><th>School</th><th>Course</th><th>Exam</th><th>Grade</th><th>Status</th><th>Actions</th></tr></thead>
         <tbody>
           ${transcripts.map((item) => {
             const transcript = item.transcript;
@@ -50,6 +51,7 @@ function renderTranscripts(transcripts) {
               <tr>
                 <td>${utils.escapeHtml(item.student?.fullName || "—")}</td>
                 <td>${utils.escapeHtml(item.student?.registrationNumber || "—")}</td>
+                <td>${utils.escapeHtml(item.student?.school?.name || "—")}</td>
                 <td>${utils.escapeHtml(item.exam?.course?.name || "—")}</td>
                 <td>${utils.escapeHtml(item.exam?.title || "—")}</td>
                 <td>${utils.escapeHtml(item.grade || "—")}</td>

@@ -29,6 +29,7 @@ async function loadStudent() {
           <div class="grid" style="grid-template-columns: 1fr 1fr; gap: var(--space-4);">
             <div><div class="text-faint" style="font-size:var(--fs-xs);">Registration number</div><div>${utils.escapeHtml(student.registrationNumber)}</div></div>
             <div><div class="text-faint" style="font-size:var(--fs-xs);">Phone</div><div>${utils.escapeHtml(student.phoneNumber || "—")}</div></div>
+            <div><div class="text-faint" style="font-size:var(--fs-xs);">School</div><div>${utils.escapeHtml(student.school?.name || "—")}</div></div>
             <div><div class="text-faint" style="font-size:var(--fs-xs);">Course</div><div>${utils.escapeHtml(courses || "—")}</div></div>
             <div><div class="text-faint" style="font-size:var(--fs-xs);">Registered</div><div>${utils.formatDate(student.createdAt)}</div></div>
           </div>

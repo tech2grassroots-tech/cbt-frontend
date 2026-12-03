@@ -57,6 +57,12 @@ for whatever origin you're serving the frontend from.
 These call the real backend and will work as soon as your API is running:
 
 - Student registration — `pages/student/register.html`
+- School selection during registration, backed by the admin-managed school list
+- Admin school management (add, activate, and deactivate schools) —
+  `pages/admin/schools.html`
+- School names shown in student/result records and included in generated transcripts
+- Existing unassigned students are backfilled to Havillah Secondary School by
+  the database migration; older transcript PDFs refresh on their next download
 - Registration success (reads the real reg. number from the API response)
 - Student login — `pages/student/login.html`
 - Student dashboard — `GET /api/students/me`

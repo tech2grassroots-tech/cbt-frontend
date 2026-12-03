@@ -58,7 +58,7 @@ function applyFilters() {
   const grade = utils.$("#grade-filter").value;
   const status = utils.$("#status-filter").value;
   const filtered = allResults.filter((result) => {
-    const searchable = [result.student?.fullName, result.student?.registrationNumber, result.exam?.title].join(" ").toLowerCase();
+    const searchable = [result.student?.fullName, result.student?.registrationNumber, result.student?.school?.name, result.exam?.title].join(" ").toLowerCase();
     return (!query || searchable.includes(query)) &&
       (!courseId || result.exam?.course?.id === courseId) &&
       (!examId || result.exam?.id === examId) &&
@@ -77,12 +77,13 @@ function renderResults(results) {
   region.innerHTML = `
     <div class="table-wrap">
       <table class="data-table">
-        <thead><tr><th>Student</th><th>Reg. No.</th><th>Course</th><th>Exam</th><th>Score</th><th>%</th><th>Grade</th><th>Status</th><th>Date</th></tr></thead>
+        <thead><tr><th>Student</th><th>Reg. No.</th><th>School</th><th>Course</th><th>Exam</th><th>Score</th><th>%</th><th>Grade</th><th>Status</th><th>Date</th></tr></thead>
         <tbody>
           ${results.map((result) => `
             <tr>
               <td>${utils.escapeHtml(result.student?.fullName || "—")}</td>
               <td>${utils.escapeHtml(result.student?.registrationNumber || "—")}</td>
+              <td>${utils.escapeHtml(result.student?.school?.name || "—")}</td>
               <td>${utils.escapeHtml(result.exam?.course?.name || "—")}</td>
               <td>${utils.escapeHtml(result.exam?.title || "—")}</td>
               <td>${utils.escapeHtml(`${result.score ?? "—"}/${result.totalMarks ?? result.exam?.totalMarks ?? "—"}`)}</td>

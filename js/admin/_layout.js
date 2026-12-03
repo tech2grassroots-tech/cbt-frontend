@@ -12,6 +12,7 @@
 const ADMIN_NAV = [
   { key: "dashboard", label: "Dashboard", href: "../admin/dashboard.html" },
   { key: "students", label: "Students", href: "../admin/students.html" },
+  { key: "schools", label: "Schools", href: "../admin/schools.html" },
   { key: "courses", label: "Courses", href: "../admin/courses.html" },
   { key: "exams", label: "Exams", href: "../admin/exams.html" },
   { key: "results", label: "Results", href: "../admin/results.html" },

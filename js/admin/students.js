@@ -30,7 +30,7 @@ function applyFilter() {
         const courseNames = (student.enrollments || [])
           .map((enrollment) => enrollment.course?.name || "")
           .join(" ");
-        return [student.fullName, student.registrationNumber, student.phoneNumber, courseNames]
+        return [student.fullName, student.registrationNumber, student.phoneNumber, student.school?.name, courseNames]
           .join(" ")
           .toLowerCase()
           .includes(query);
@@ -55,7 +55,7 @@ function renderTable(students) {
     <div class="table-wrap">
       <table class="data-table">
         <thead>
-          <tr><th>Name</th><th>Registration No.</th><th>Course</th><th>Phone</th><th>Status</th><th>Actions</th></tr>
+          <tr><th>Name</th><th>Registration No.</th><th>School</th><th>Course</th><th>Phone</th><th>Status</th><th>Actions</th></tr>
         </thead>
         <tbody>
           ${students.map((student) => {
@@ -68,6 +68,7 @@ function renderTable(students) {
               <tr>
                 <td>${utils.escapeHtml(student.fullName)}</td>
                 <td>${utils.escapeHtml(student.registrationNumber)}</td>
+                <td>${utils.escapeHtml(student.school?.name || "—")}</td>
                 <td>${utils.escapeHtml(courses || "—")}</td>
                 <td>${utils.escapeHtml(student.phoneNumber || "—")}</td>
                 <td><span class="badge ${isActive ? "badge--success" : "badge--neutral"}">${isActive ? "Active" : "Inactive"}</span></td>
