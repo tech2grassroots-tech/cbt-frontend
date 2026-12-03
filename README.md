@@ -67,27 +67,22 @@ These call the real backend and will work as soon as your API is running:
 - Student login — `pages/student/login.html`
 - Student dashboard — `GET /api/students/me`
 - Student "My Courses" — reads enrollments from `/students/me`
+- Student exam flow — available exams, instructions, timed sessions,
+  autosaved answers, and submission use the `/api/exam-sessions` endpoints
 - Admin login — `pages/admin/login.html`
 - Admin course management (list/create/edit/activate/deactivate/delete) —
   fully wired to `GET/POST/PATCH/DELETE /api/courses`
+- Admin exam management (list/create/edit/publish/close/delete) and question
+  management (list/add/delete), wired to the existing `/api/exams` and
+  `/api/questions` endpoints
+- Exam instructions are saved with the exam and shown to students before they
+  start
 
-## 5. What's built but waiting on backend endpoints
+## 5. Remaining frontend gaps
 
-Every screen the spec marked "pending" is fully built — HTML structure, CSS,
-and JS — but shows a yellow **"Waiting on the backend"** notice and either
-uses sample data or has its submit button disabled, instead of pretending
-to work or inventing endpoints that don't exist:
-
-- Student: exam list, exam instructions, exam-taking screen (timer/nav are
-  real and working, only the data + save/submit calls are stubbed),
-  exam result, transcript
-- Admin: dashboard stats, students, student details, exams, exam form,
-  questions, results, leaderboard, transcripts, reports, settings
-
-Each of those JS files has the exact planned endpoint written in a comment
-at the top, plus a commented-out fetch call ready to uncomment once the
-backend developer ships it. `js/admin/courses.js` is the best reference for
-the pattern to copy (fetch → render table → wire up action buttons).
+The admin screens listed above are connected to backend endpoints. The
+student transcript page still has no student-facing transcript endpoint and
+currently does not load real transcript data.
 
 ## 6. Two small additions beyond the original file list
 

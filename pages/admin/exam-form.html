@@ -19,10 +19,6 @@
   <main class="admin-main">
     <header id="topbar-root"></header>
 
-    <div class="pending-notice">
-      <div><strong>Waiting on the backend.</strong> Planned endpoint: <code>POST /api/admin/exams</code> (and <code>PATCH /api/admin/exams/:id</code> for edits). The form is built and validated, but the submit button is disabled until that exists.</div>
-    </div>
-
     <div class="card" style="max-width:640px;">
       <form id="exam-form" class="stack" novalidate>
         <div class="field" id="field-title">
@@ -60,20 +56,25 @@
           </div>
         </div>
 
+        <div class="field" id="field-passMark">
+          <label class="field__label" for="passMark">Pass mark</label>
+          <input class="input" type="number" id="passMark" name="passMark" min="0" placeholder="50" required />
+        </div>
+
         <div class="form-row">
           <div class="field" id="field-startDate">
             <label class="field__label" for="startDate">Start date</label>
-            <input class="input" type="datetime-local" id="startDate" name="startDate" required />
+            <input class="input" type="datetime-local" id="startDate" name="startDate" />
           </div>
           <div class="field" id="field-endDate">
             <label class="field__label" for="endDate">End date</label>
-            <input class="input" type="datetime-local" id="endDate" name="endDate" required />
+            <input class="input" type="datetime-local" id="endDate" name="endDate" />
           </div>
         </div>
 
         <div class="cluster" style="justify-content:flex-end;">
           <a class="btn btn--secondary" href="exams.html">Cancel</a>
-          <button type="submit" class="btn btn--primary" id="exam-submit" disabled title="Backend endpoint not available yet">Save exam</button>
+          <button type="submit" class="btn btn--primary" id="exam-submit" disabled>Save exam</button>
         </div>
       </form>
     </div>

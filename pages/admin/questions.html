@@ -19,10 +19,6 @@
   <main class="admin-main">
     <header id="topbar-root"></header>
 
-    <div class="pending-notice">
-      <div><strong>Waiting on the backend.</strong> Planned endpoint: <code>POST /api/admin/exams/:examId/questions</code>. The form and list below are built and ready to wire up.</div>
-    </div>
-
     <div class="grid" style="grid-template-columns: 1fr 1.2fr;">
       <div class="card">
         <h4>Add a question</h4>
@@ -52,19 +48,17 @@
               <input class="input" type="number" id="marks" name="marks" min="1" value="2" required />
             </div>
           </div>
-          <button type="submit" class="btn btn--primary btn--block" id="question-submit" disabled title="Backend endpoint not available yet">Add question</button>
+          <button type="submit" class="btn btn--primary btn--block" id="question-submit">Add question</button>
         </form>
       </div>
 
       <div class="card">
         <h4>Questions in this exam</h4>
-        <p class="text-muted" style="font-size:var(--fs-sm); margin-top:var(--space-2);">Sample question shown below.</p>
+        <p class="text-muted" style="font-size:var(--fs-sm); margin-top:var(--space-2);" id="questions-count"></p>
         <div class="table-wrap" style="margin-top:var(--space-4);">
           <table class="data-table">
-            <thead><tr><th>#</th><th>Question</th><th>Correct</th><th>Marks</th></tr></thead>
-            <tbody>
-              <tr><td>1</td><td>What does CSS stand for?</td><td>A</td><td>2</td></tr>
-            </tbody>
+            <thead><tr><th>#</th><th>Question</th><th>Correct</th><th>Marks</th><th>Actions</th></tr></thead>
+            <tbody id="questions-table-body"></tbody>
           </table>
         </div>
       </div>

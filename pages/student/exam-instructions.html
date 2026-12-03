@@ -28,8 +28,8 @@
       </div>
 
       <h4>Exam instructions</h4>
+      <p id="custom-exam-instructions" style="white-space:pre-line;" hidden></p>
       <ul class="instructions-list">
-        <li>You have 25 minutes to complete this examination.</li>
         <li>Once the examination begins, the timer will start.</li>
         <li>Your answers will be saved automatically.</li>
         <li>You cannot restart the examination once started.</li>
@@ -66,6 +66,11 @@
         if (!exam) throw new Error("This examination is not available.");
         document.getElementById("exam-title").textContent = exam.title;
         document.getElementById("exam-description").textContent = exam.description || "";
+        const customInstructions = document.getElementById("custom-exam-instructions");
+        if (exam.instructions) {
+          customInstructions.textContent = exam.instructions;
+          customInstructions.hidden = false;
+        }
         document.getElementById("exam-duration").textContent = utils.formatDuration(exam.duration);
         document.getElementById("exam-question-count").textContent = Math.min(exam.totalQuestions, 50);
         document.getElementById("exam-total-marks").textContent = exam.totalMarks;
